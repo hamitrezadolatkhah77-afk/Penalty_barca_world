@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>بازی پنالتی آنلاین (بازیکن)</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>بازی پنالتی آنلاین ⚽</h1>
+    <div id="joinBox">
+      <label>نام شما:</label>
+      <input id="nick" maxlength="20" placeholder="نام"/>
+      <button id="join">ورود به اتاق</button>
+      <div class="muted">این صفحه باید با لینکی که مدیر داده باز شود.</div>
+    </div>
+
+    <div id="game" class="hidden">
+      <div class="topbar">
+        <div id="p1" class="pill">?</div>
+        <div class="score" id="score">۰ - ۰</div>
+        <div id="p2" class="pill">?</div>
+      </div>
+      <div id="roundInfo">دور: ۱ / ۵</div>
+      <div id="roles"></div>
+
+      <div id="choices">
+        <p>انتخاب کن (چپ / وسط / راست):</p>
+        <div class="buttons">
+          <button data-choice="left">چپ</button>
+          <button data-choice="center">وسط</button>
+          <button data-choice="right">راست</button>
+        </div>
+        <div id="waitNote" class="muted hidden">منتظر بازیکن دیگر…</div>
+      </div>
+
+      <div id="reveal" class="hidden">
+        <div id="revealText"></div>
+      </div>
+
+      <div id="end" class="hidden">
+        <h2>پایان بازی</h2>
+        <div id="winner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const url = new URL(location.href);
+    const roomId = url.pathname.split('/').pop();
+    const token = url.searchParams.get('token');
+  </script>
+  <script src="/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "penalty-admin",
+  "version": "1.0.0",
+  "description": "Admin-controlled online penalty shootout with whitelisted players, rooms, and results log. Node.js + Express + Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "nanoid": "^5.0.6"
+  }
+}

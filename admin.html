@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>پنل مدیر — پنالتی آنلاین</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>پنل مدیریت ⚙️</h1>
+    <section id="create">
+      <h2>ساخت مسابقه جدید</h2>
+      <label>بازیکن ۱:</label>
+      <input id="p1" placeholder="مثلاً علی" maxlength="20"/>
+      <label>بازیکن ۲:</label>
+      <input id="p2" placeholder="مثلاً رضا" maxlength="20"/>
+      <label>تعداد دورها (۳ تا ۱۰):</label>
+      <input id="maxRounds" type="number" min="3" max="10" value="5"/>
+      <button id="make">ایجاد اتاق</button>
+      <div id="links"></div>
+    </section>
+
+    <section id="control" class="hidden">
+      <h2>کنترل مسابقه</h2>
+      <div id="roomInfo"></div>
+      <button id="start">شروع بازی</button>
+      <button id="abort" class="danger">لغو</button>
+      <div id="live"></div>
+      <h3>لینک تماشا:</h3>
+      <div id="watchLink"></div>
+    </section>
+
+    <section>
+      <h2>نتایج ثبت‌شده</h2>
+      <button id="refreshResults">به‌روز کردن</button>
+      <pre id="resultsBox" class="pre"></pre>
+    </section>
+  </div>
+
+  <script>
+    const adminKey = new URL(location.href).searchParams.get('key') || '';
+  </script>
+  <script src="/admin.js"></script>
+</body>
+</html>

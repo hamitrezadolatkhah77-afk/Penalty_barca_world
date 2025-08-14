@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تماشاگر - بازی پنالتی</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>تماشاگر 👀</h1>
+    <div id="info" class="muted">منتظر شروع بازی…</div>
+    <div class="topbar">
+      <div id="p1" class="pill">?</div>
+      <div class="score" id="score">۰ - ۰</div>
+      <div id="p2" class="pill">?</div>
+    </div>
+    <div id="roundInfo">دور: ۱ / ۵</div>
+    <div id="events"></div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const url = new URL(location.href);
+    const roomId = url.pathname.split('/').pop();
+  </script>
+  <script src="/viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: penalty-admin
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_KEY
+        sync: false  # set this in the Render dashboard after deploy
+    healthCheckPath: /api/room/healthz
